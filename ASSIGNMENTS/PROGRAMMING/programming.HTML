@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video & Skill Cards</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: linear-gradient(135deg, #6ee7b7 0%, #3b82f6 100%);
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(16,24,40,0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: #0f172a;
+      padding: 48px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.28s cubic-bezier(.2,.9,.3,1), box-shadow 0.28s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 140px;
+      text-align: center;
+      text-decoration: none; /* removes underline from links */
+      color: inherit; /* keeps text color */
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 18px 40px rgba(16,24,40,0.12);
+    }
+
+    .card .title {
+      font-weight: 600;
+      font-size: 18px;
+      color: #0b1220;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>PROGRAMMING</h1>
+    <div class="cards">
+     <div class="cards">
+  <a href="DATA TYPES\data types.html" class="card"><p class="title">DATA TYPES</p></a>
+  <a href="IF ELSE\if else.html" class="card"><p class="title">IF ELSE</p></a>
+  <a href="LOOPS\loops.html" class="card"><p class="title">LOOPS</p></a>
+  <a href="ARRAY TRAVERSAL\array traversal1.html" class="card"><p class="title">ARRAY TRAVERSAL 1</p></a>
+  <a href="ARRAY TRAVERSAL\array traversal2.html" class="card"><p class="title">ARRAY TRAVERSAL 2</p></a>
+  <a href="ARRAY PAIRS\array pairs.html" class="card"><p class="title">ARRAY PAIRS</p></a>
+  <a href="SORTED ARRAYS\sorted arrays.html" class="card"><p class="title">SORTED ARRAYS</p></a>
+  <a href="MULTIPLE ARRAYS\multiple arrays.html" class="card"><p class="title">MULTIPLE ARRAYS</p></a>
+  <a href="SUBARRAYS\subarrays.html" class="card"><p class="title">SUBARRAYS</p></a>
+  <a href="REARRANGE ARRAYS\rearrange arrays.html" class="card"><p class="title">REARRANGE ARRAYS</p></a>
+  <a href="STRING TRAVERSAL\string traversal.html" class="card"><p class="title">STRING TRAVERSAL</p></a>
+  <a href="STRING MANIPULATION\string manipulation.html" class="card"><p class="title">STRING MANIPULATION</p></a>
+  <a href="SUBSTRINGS\substrings.html" class="card"><p class="title">SUBSTRINGS</p></a>
+  <a href="WORD MANIPULATION\word manipulation.html" class="card"><p class="title">WORD MANIPULATION</p></a>
+  <a href="SETS\sets.html" class="card"><p class="title">SETS</p></a>
+  <a href="MAPS\maps.html" class="card"><p class="title">MAPS</p></a>
+</div>
+
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f4f8;
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center; /* centers horizontally */
+        align-items: center;     /* centers vertically */
+        position: relative;
+    }
+
+    /* Circular logo in top-left */
+    .logo {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid #007bff;
+    }
+
+    .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Scrolling Header */
+    .scrolling-header {
+        position: absolute;
+        top:40px;
+        left: 100px; /* space for logo */
+        right: 20px;
+        overflow: hidden;
+    }
+
+    .scrolling-text {
+        display: inline-block;
+        white-space: nowrap;
+        animation: scrollText 15s linear infinite;
+        color: #007bff;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    @keyframes scrollText {
+        10% { transform: translateX(100%); }
+        100% { transform: translateX(-100%); }
+    }
+
+    /* Login Box */
+    .login-box {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        width: 300px;
+        text-align: center;
+        z-index: 1; /* above background */
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 15px;
+        transition: border 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus {
+        border-color: #007bff;
+        outline: none;
+        box-shadow: 0 0 5px rgba(0,123,255,0.5);
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+        background: #0056b3;
+        transform: translateY(-2px);
+    }
+</style>
+</head>
+<body>
+
+<!-- Circular logo in top-left -->
+<div class="logo">
+    <img src="nithin.jpg" alt="N Logo">
+</div>
+
+<!-- Scrolling Header -->
+<div class="scrolling-header">
+    <div class="scrolling-text">Hi... Nithin's Study Web Page Welcomes You.....</div>
+</div>
+
+<!-- Login Box centered -->
+<div class="login-box">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Enter your name">
+    <input type="email" id="email" placeholder="Enter your email">
+    <button onclick="loginUser()">Login</button>
+</div>
+
+<script>
+function loginUser() {
+    let name = document.getElementById("username").value.trim();
+    let email = document.getElementById("email").value.trim();
+
+    if(name === "" || email === "") {
+        alert("Please enter both name and email!");
+        return;
+    }
+
+    // Simple email validation
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if(!email.match(emailPattern)) {
+        alert("Please enter a valid email!");
+        return;
+    }
+
+    // Store data in browser
+    localStorage.setItem("userName", name);
+    localStorage.setItem("userEmail", email);
+
+    // Redirect to HOME page
+    window.location.href = "home.html";
+}
+</script>
+
+</body>
+</html>
